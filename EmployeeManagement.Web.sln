@@ -1,0 +1,34 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.12.35506.116 d17.12
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EmployeeManagement.Web", "EmployeeManagement.Web\EmployeeManagement.Web.csproj", "{F8F1116B-E30B-4143-A325-79A0104D1ED5}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EmployeeManagement.BLL", "EmployeeManagement.BLL\EmployeeManagement.BLL.csproj", "{40911FC3-BE1D-4AE2-BCF5-0673BAC2FB9B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EmployeeManagement.DAL", "EmployeeManagement.DAL\EmployeeManagement.DAL.csproj", "{9243716E-EE6A-4419-9972-D4B4FD4C5604}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{F8F1116B-E30B-4143-A325-79A0104D1ED5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F8F1116B-E30B-4143-A325-79A0104D1ED5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F8F1116B-E30B-4143-A325-79A0104D1ED5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F8F1116B-E30B-4143-A325-79A0104D1ED5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{40911FC3-BE1D-4AE2-BCF5-0673BAC2FB9B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{40911FC3-BE1D-4AE2-BCF5-0673BAC2FB9B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{40911FC3-BE1D-4AE2-BCF5-0673BAC2FB9B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{40911FC3-BE1D-4AE2-BCF5-0673BAC2FB9B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9243716E-EE6A-4419-9972-D4B4FD4C5604}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9243716E-EE6A-4419-9972-D4B4FD4C5604}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9243716E-EE6A-4419-9972-D4B4FD4C5604}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9243716E-EE6A-4419-9972-D4B4FD4C5604}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

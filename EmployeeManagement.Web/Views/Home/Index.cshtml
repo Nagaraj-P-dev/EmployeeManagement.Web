@@ -1,0 +1,240 @@
+﻿@{
+    ViewData["Title"] = "Employee Registration";
+}
+
+<div class="container mt-4">
+    <h2>Employee Registration </h2>
+    <hr/>
+
+    <form id="employeeForm">
+        <div class="mb-3">
+            <label>Code</label>
+            <input type="text" id="Code" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label>Name</label>
+            <input type="text" id="Name" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label>Phone</label>
+            <input type="text" id="Phone" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label>Gender</label>
+            <input type="radio" id="Gender" value="Male" />Male
+            <input type="radio" id="Gender" value="Female" />Female
+        </div>
+
+        <div class="mb-3">
+            <label>Email</label>
+            <input type="text" id="Email" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label>Role</label>
+            <select id="Role" class="form-control">
+                <option value="">Select Role</option>
+                <option>Developer</option>
+                <option>Tester</option>
+                <option>manager</option>
+                <option>HR</option>
+            </select>
+        </div>
+
+        
+        <div class="mb-3">
+            <label>Address</label>
+            <textarea type="text" id="Address" class="form-control"></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label>DOB</label>
+            <input type="date" id="DOB" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label>Salary</label>
+            <input type="number" id="Salary" step="0.01" class="form-control" />
+        </div>
+
+        <button type="button" id="btnsave" class="btn btn-primary">Save
+        </button>
+
+    </form>
+</div>
+@section Scripts{
+<script>
+    $(document).ready(function(){
+        $("#btnsave").click(function(){
+            var isValid =true;
+
+            var code= $("#Code").Val();
+            if(code =="" || !/^[A-Za-z]+ $/.test(code))
+            {
+                alert("Enter the Valid Code(Alphbets only)");
+                isValid=false;
+                return;
+            }
+
+            var name= $("#Name").Val();
+            if(code =="" || !/^[A-Za-z0-9]+ $/.test(name))
+            {
+                alert("Enter the Valid Name(Alphbets only)");
+                isValid=false;
+                return;
+            }
+
+            var phone= $("#Phone").Val();
+            if(phone =="" || !/^[0-9]+ $/.test(phone))
+            {
+                alert("Enter the Phone Number");
+                isValid=false;
+                return;
+            }
+
+            if($("input[name='Gender']:checked").length == 0)
+            {
+                alert("Please select gender");
+                isValid=false;
+                return;
+            }
+
+            var email =$("#Email").Val();
+
+            if(email =="" || !/^[^\s@@] + @@[^\s@@] +\.[^\s@@] + $/.test(email))
+            {
+                alert("Enter the valid email");
+                isValid=false;
+                return;
+            }
+
+            if($("#Role").Val() =="")
+            {
+                alert("Please select the role");
+                isValid=false;
+                return;
+            }
+
+            if($("#DOB").Val() =="")
+            {
+                alert("Please select the DOB");
+                isValid=false;
+                return;
+            }
+            var salary = $ ("#Salary").Val();
+
+            if(salary == "" || isNaN(salary) || !/^\d+(\.\d{1,2})?$/.test(salary))
+            {
+            alert("Enter the valid salary (2 decimal places)");
+                isValid=false;
+                return;
+            }
+            if(isValid)
+            {
+                var employee={
+                    Code:$("#Code").Val(),
+                    Name:$("#Name").Val(),
+                    Phone:$("#Phone").Val(),
+                    Gender:$("input[name='Gender']:checked").Val(),
+                    Email:$("#Email").Val(),
+                    Role:$("#Role").Val(),
+                    Address:$("#Address").Val(),
+                    DOB:$("#DOB").Val(),
+                    Salary:$("#Salary").Val()
+                };
+                $ajax({
+                    url:'/Home/SaveEmployee',
+                    type:'POST',
+                    data:employee,
+
+                    success : function(response)
+                    {
+                        alert(response.message);
+                        if(response.success)
+                        {
+                            $("#employeeForm")[0].reset();
+                        }
+                    },
+
+                    error:function(){
+                        alert("something went wrong");
+                    }
+                });
+            }
+        });
+    });
+
+        $("btnCheck").click(function () {
+            for(var i=1; i<=10;i++)
+            {
+                var value = $("#txt" + i).val();
+                if(value == "0")
+                {
+                    $("#txt" + i).css("border","2px solid red");
+                }
+                else
+                {
+                        $("#txt" + i).css("border","");
+                }
+            }
+        }
+
+        function editEmployee(id){
+            alert("Edit Employee ID :" + id)
+        }
+        function deleteEmployee(button)
+        {
+            if(confirm("are you sure you want to delete ? "))
+            {
+                $(button).closest("tr").remove();
+            }
+        }
+
+</script>
+}
+
+<hr/>
+
+<h3> Zero Validaton - 10 Textboxes</h3>
+<div id="zeroForm">
+    <input type="text" id="txt1" class="form-control mb-2" placeholder="TextBox 1" />
+    <input type="text" id="txt2" class="form-control mb-2" placeholder="TextBox 2" />
+    <input type="text" id="txt3" class="form-control mb-2" placeholder="TextBox 3" />
+    <input type="text" id="txt4" class="form-control mb-2" placeholder="TextBox 4" />
+    <input type="text" id="txt5" class="form-control mb-2" placeholder="TextBox 5" />
+    <input type="text" id="txt6" class="form-control mb-2" placeholder="TextBox 6" />
+    <input type="text" id="txt7" class="form-control mb-2" placeholder="TextBox 7" />
+    <input type="text" id="txt8" class="form-control mb-2" placeholder="TextBox 8" />
+    <input type="text" id="txt9" class="form-control mb-2" placeholder="TextBox 9" />
+    <input type="text" id="txt10" class="form-control mb-2" placeholder="TextBox 10" />
+
+    <button type ="button" id="btnCheck" class="btn btn-primary">Submit</button>
+</div>
+
+    <h3>Emploee List</h3>
+    <table class ="table table-bordered">
+    <thead>
+    <tr>
+    <th>Id</th>
+            <th>Name</th>
+            <th>Role</th>
+            <th>Salary</th>
+            <th>Action</th>
+    </tr></thead>
+    <tbody>
+    @foreach (var item in ViewBag.EmployeeRows)
+        {
+            <tr>
+            <td>@item.Id</td>
+                <td>@item.Name</td>
+                <td>@item.Role</td>
+                <td>@item.Salary</td>
+                <td>@item.Action</td>
+                <td><button type="button" class="btn btn-primary btn-sm" onclick="editEmployee(@item.Id)">Edit</button></td>
+                <td><button type="button" class="btn btn-primary btn-sm" onclick="deleteEmployee(this)">Delete</button></td>
+            </tr>
+        }</tbody>
+    </table>
